@@ -1,0 +1,32 @@
+[
+  {
+    "id": "catch-the-goose",
+    "title": "接住那只鹅",
+    "eyebrow": "3D PHYSICS · CASUAL",
+    "description": "在不同主题场景中接住、堆叠并完成挑战。",
+    "theme": "goose",
+    "source": "../catch-the-goose",
+    "buildCommand": "./tools/build-web.sh",
+    "output": "game/build/web-mobile"
+  },
+  {
+    "id": "fruit-merge-orchard",
+    "title": "果果合成",
+    "eyebrow": "MERGE · ORCHARD",
+    "description": "投放相同水果不断合成，冲击更高分与果园成就。",
+    "theme": "orchard",
+    "source": "../fruit-merge-orchard",
+    "buildCommand": "npm run check:runtime && ./node_modules/.bin/tsc && ./node_modules/.bin/vite build --base=./",
+    "output": "dist/client"
+  },
+  {
+    "id": "xianxia-roguelike",
+    "title": "仙途劫",
+    "eyebrow": "ACTION · ROGUELIKE",
+    "description": "踏入水墨仙途，在一次次战斗与破境中重塑道法。",
+    "theme": "xianxia",
+    "source": "../xianxia-roguelike",
+    "buildCommand": "npm run build:web",
+    "output": "build/web-mobile"
+  }
+]

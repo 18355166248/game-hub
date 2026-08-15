@@ -1,0 +1,26 @@
+server {
+    listen 80;
+    server_name games.example.com;
+    root /var/www/game-hub;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~* \.wasm$ {
+        default_type application/wasm;
+        expires 7d;
+    }
+
+    location ~* \.(?:js|css|png|jpg|jpeg|webp|svg|woff2?)$ {
+        expires 7d;
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
+    }
+
+    location ~* \.(?:html|json)$ {
+        expires -1;
+        add_header Cache-Control "no-cache";
+    }
+}
