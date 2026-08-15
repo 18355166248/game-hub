@@ -30,12 +30,15 @@ function walkFiles(dir) {
 }
 
 function normalizeSubpathAssets(gameRoot) {
-  for (const file of walkFiles(gameRoot).filter((path) => /\.(?:html|js)$/i.test(path))) {
+  for (const file of walkFiles(gameRoot).filter((path) => /\.(?:html|js|css)$/i.test(path))) {
     const source = readFileSync(file, "utf8");
-    const normalized = source
-      .replaceAll('"/assets/', '"./assets/')
-      .replaceAll("'/assets/", "'./assets/")
-      .replaceAll("`/assets/", "`./assets/");
+    // CSS 位于 assets 目录内，字体应相对当前 CSS 寻址；HTML/JS 则相对游戏入口寻址。
+    const normalized = file.endsWith(".css")
+      ? source.replace(/url\((['"]?)\/assets\//g, "url($1")
+      : source
+        .replaceAll('"/assets/', '"./assets/')
+        .replaceAll("'/assets/", "'./assets/")
+        .replaceAll("`/assets/", "`./assets/");
     if (normalized !== source) writeFileSync(file, normalized);
   }
 }
