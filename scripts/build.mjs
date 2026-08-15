@@ -54,7 +54,8 @@ function validatePackage(gameRoot, game) {
   }
 }
 
-rmSync(dist, { recursive: true, force: true });
+// 本地预览可能恰好在读取旧产物；macOS 此时会短暂返回 ENOTEMPTY，限定重试后再继续打包。
+rmSync(dist, { recursive: true, force: true, maxRetries: 5, retryDelay: 120 });
 mkdirSync(join(dist, "games"), { recursive: true });
 cpSync(join(root, "src"), dist, { recursive: true });
 
