@@ -14,6 +14,13 @@
 
 线上游戏大厅地址目前未在仓库中固定；部署域名确定后，应同时更新本节与 `nginx-game-hub.conf.example`。
 
+## 游戏开发规范
+
+- [游戏开发 Playbook](docs/GAME_DEVELOPMENT_PLAYBOOK.md)：汇总物理、移动端状态机、资产契约、AI 生图切图、测试分层和发布门槛。
+- [新游戏验证模板](docs/templates/NEW_GAME_VALIDATION.md)：新项目立项时复制为项目内的 `docs/validation.md`，持续记录风险 POC、单局竖切、真机、性能和真人样本。
+
+新游戏默认按“风险 POC → 完整单局竖切 → 内容与成长 → 发布收口”推进。自动化通过、浏览器回归、真机通过和数据健康必须分别记录，不能互相替代。
+
 ## 工作区结构
 
 以下目录必须保持同级，因为 `game-hub/games.config.json` 使用相对路径查找三个游戏：
